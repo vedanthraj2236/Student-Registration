@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | EduSpark</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="brand">🎓 EduSpark Dashboard</div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
+    </div>
+</nav>
+
+<main class="dashboard-container">
+
+    <p id="message" class="message info" role="status">Loading your student record from database...</p>
+
+    <div id="studentDetails" class="dashboard-grid" hidden>
+
+        <!-- LEFT CARD: EDIT PERSONAL DETAILS & COURSE SELECTION -->
+        <section class="card">
+            <span class="step-badge">UPDATE PROFILE &amp; COURSE</span>
+            <h3>📝 Edit Personal Details &amp; Course</h3>
+
+            <form id="profileForm" novalidate>
+                <label for="full_name">Full Name *</label>
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <div class="form-row">
+                    <div>
+                        <label for="phone">Phone Number *</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="10-15 digits"
+                            required
+                        >
+                    </div>
+                    <div>
+                        <label for="dob">Date of Birth</label>
+                        <input
+                            type="date"
+                            id="dob"
+                            name="dob"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Non-binary">Non-binary</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="semester">Semester</label>
+                        <select id="semester" name="semester">
+                            <option value="1st Semester">1st Semester</option>
+                            <option value="2nd Semester">2nd Semester</option>
+                            <option value="3rd Semester">3rd Semester</option>
+                            <option value="4th Semester">4th Semester</option>
+                            <option value="5th Semester">5th Semester</option>
+                            <option value="6th Semester">6th Semester</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label for="address">City / Address</label>
+                <input
+                    type="text"
+                    id="address"
+                    name="address"
+                    placeholder="e.g., Mysuru, Karnataka"
+                >
+
+                <label>Selected Course *</label>
+                <div class="course-grid" id="courseGrid">
+                    <label class="course-option" data-course="B.E. Computer Science">
+                        <input type="radio" name="course" value="B.E. Computer Science">
+                        <span class="course-title">💻 B.E. Computer Science</span>
+                        <span class="course-meta">4 Years • Engineering</span>
+                    </label>
+                    <label class="course-option" data-course="BCA (Computer Applications)">
+                        <input type="radio" name="course" value="BCA (Computer Applications)">
+                        <span class="course-title">🌐 BCA</span>
+                        <span class="course-meta">3 Years • Software &amp; Web</span>
+                    </label>
+                    <label class="course-option" data-course="B.Sc. Data Science & AI">
+                        <input type="radio" name="course" value="B.Sc. Data Science & AI">
+                        <span class="course-title">🤖 B.Sc. Data Science &amp; AI</span>
+                        <span class="course-meta">3 Years • Analytics &amp; ML</span>
+                    </label>
+                    <label class="course-option" data-course="MCA (Master of Computer Apps)">
+                        <input type="radio" name="course" value="MCA (Master of Computer Apps)">
+                        <span class="course-title">🚀 MCA</span>
+                        <span class="course-meta">2 Years • Postgraduate</span>
+                    </label>
+                </div>
+
+                <button type="submit" id="saveProfileBtn">💾 Update Student Record</button>
+            </form>
+        </section>
+
+        <!-- RIGHT CARD: LIVE DATABASE STUDENT RECORD DISPLAY -->
+        <section class="card">
+            <span class="step-badge">VERIFIED DATABASE RECORD</span>
+            <h3>🪪 Student ID Card &amp; Record</h3>
+
+            <div class="record-header">
+                <div class="profile-icon" id="avatarInitial" aria-hidden="true">S</div>
+                <div>
+                    <h4 id="displayName" style="font-size:20px; font-weight:800;">Student Name</h4>
+                    <span class="badge-pill" id="displayCourseBadge">No Course Selected</span>
+                </div>
+            </div>
+
+            <div class="record-list">
+                <div class="record-item">
+                    <span class="record-label">Email</span>
+                    <span class="record-value" id="studentEmail">-</span>
+                </div>
+                <div class="record-item">
+                    <span class="record-label">Phone</span>
+                    <span class="record-value" id="studentPhone">-</span>
+                </div>
+                <div class="record-item">
+                    <span class="record-label">Selected Course</span>
+                    <span class="record-value" id="studentCourse">-</span>
+                </div>
+                <div class="record-item">
+                    <span class="record-label">Semester</span>
+                    <span class="record-value" id="studentSemester">-</span>
+                </div>
+                <div class="record-item">
+                    <span class="record-label">Date of Birth</span>
+                    <span class="record-value" id="studentDob">-</span>
+                </div>
+                <div class="record-item">
+                    <span class="record-label">Gender</span>
+                    <span class="record-value" id="studentGender">-</span>
+                </div>
+                <div class="record-item">
+                    <span class="record-label">City / Address</span>
+                    <span class="record-value" id="studentAddress">-</span>
+                </div>
+                <div class="record-item">
+                    <span class="record-label">Registered On</span>
+                    <span class="record-value" id="createdAt">-</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 EduSpark Student Management System • Live Supabase Sync</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="supabase.js" defer></script>
+<script src="app.js" defer></script>
+
+</body>
+</html>
